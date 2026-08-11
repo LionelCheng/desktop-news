@@ -1,0 +1,63 @@
+{
+    "name": "desktop-news",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "main": "dist/main/index.js",
+    "scripts": {
+        "dev": "concurrently -k \"vite --host 127.0.0.1\" \"wait-on tcp:5173 && cross-env VITE_DEV_SERVER_URL=http://127.0.0.1:5173 electron .\"",
+        "build": "npm run clean && tsc -p tsconfig.node.json && vite build",
+        "clean": "rimraf dist dist-renderer",
+        "dist:win": "npm run build && electron-builder --win dir && node scripts/apply-icon.cjs",
+        "test": "vitest run",
+        "typecheck": "tsc -p tsconfig.node.json --noEmit && tsc -p tsconfig.web.json --noEmit"
+    },
+    "build": {
+        "appId": "com.desktopnews.app",
+        "productName": "Desktop News",
+        "directories": {
+            "output": "release"
+        },
+        "files": [
+            "dist/main/**/*.js",
+            "dist/preload/**/*.cjs",
+            "dist/shared/**/*.js",
+            "dist-renderer/**/*",
+            "assets/**/*",
+            "package.json",
+            "!dist/**/*.test.js"
+        ],
+        "win": {
+            "icon": "build/icon.ico",
+            "signAndEditExecutable": false,
+            "target": [
+                {
+                    "target": "dir",
+                    "arch": [
+                        "x64"
+                    ]
+                }
+            ]
+        }
+    },
+    "dependencies": {
+        "@vitejs/plugin-react": "^5.0.0",
+        "fast-xml-parser": "^4.5.0",
+        "react": "^18.3.1",
+        "react-dom": "^18.3.1"
+    },
+    "devDependencies": {
+        "@types/node": "^22.0.0",
+        "@types/react": "^18.3.0",
+        "@types/react-dom": "^18.3.0",
+        "concurrently": "^9.0.0",
+        "cross-env": "^7.0.3",
+        "electron": "^33.0.0",
+        "electron-builder": "^26.8.1",
+        "rimraf": "^6.0.0",
+        "typescript": "^5.6.0",
+        "vite": "^6.0.0",
+        "vitest": "^2.1.0",
+        "wait-on": "^8.0.0"
+    }
+}

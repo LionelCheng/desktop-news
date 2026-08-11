@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-renderer/
+release/
+.superpowers/
+*.log
+
+# 临时预览文件
+tmp-*.html
